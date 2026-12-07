@@ -109,15 +109,21 @@ const pages = document.querySelectorAll("[data-page]");
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
+    const target = this.innerHTML.trim().toLowerCase();
+
+    // show the matching page, hide the rest
+    for (let j = 0; j < pages.length; j++) {
+      if (target === pages[j].dataset.page) {
+        pages[j].classList.add("active");
         window.scrollTo(0, 0);
       } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
+        pages[j].classList.remove("active");
       }
+    }
+
+    // highlight the clicked tab, un-highlight the rest
+    for (let k = 0; k < navigationLinks.length; k++) {
+      navigationLinks[k].classList.toggle("active", navigationLinks[k] === this);
     }
 
   });
